@@ -1,7 +1,11 @@
 ### Architecture of the Data pipeline and Web-Scale Analytics Platform using AWS Common Crawl + PySpark
-- This is a ongoing project to build a data pipeline that ingests data from the source and stores into data warehouse
-- An end-to-end big data pipeline that processes the AWS Open Data Common Crawl corpus using PySpark and Spark SQL to build a scalable data warehouse for advanced analytics
-- **Data Source**: [Common Crawl](https://commoncrawl.org/) - A massive corpus of web crawl data freely available on AWS
+- This is a ongoing project to build a data pipeline that ingests data from the source (AWS Open Data Common Crawl corpus) and stores into data warehouse for advanced analytics
+
+### Problem Statement:
+Common Crawl open data contains **petabytes** of web archive data. This project demonstrates how to build a scalable lakehouse pipeline for ingestion, transformation, and analytics.
+
+### Data Source:
+- [Common Crawl](https://commoncrawl.org/) - A massive corpus of web crawl data freely available on AWS
 - More information from the diagram and concept can provide detail understanding of the project. This project structure will evolve over time as different factors are required to be conisidered.
 
 ### Key Highlights
@@ -20,19 +24,29 @@
 ├── .github/
 │   ├── workflows/
 │   │   ├── download_aws_data.yml
-├── dags/
-├── docker/
-│   ├── airflow.sh
-│   ├── docker-compose.yml
-│   ├── instructions.txt 
+├── airflow/
+├── data/
 ├── docs/
-├── notebooks/
+    ├── Data_Model_Docs/
+    ├── 01_Project Structure.docx
+    ├── 02_example_spark_jobs.docx
+    ├── CommonCrawl_SQL_Interview_Questions.pdf
+    ├── project_architecture.jpg
+    ├── project_concept.drawio
+    ├── project_concept.jpg
+├── examples/
+    ├── notebooks/
+├── logs
 ├── scripts/
-│   ├── download_aws_crawl_data/
-├── src/
-│   ├── examples/
-│   ├── my_app/
+    ├── data_modeling_dbt
+    ├── ingestion_py_sh
+        ├── download_aws_crawl_data/
+    ├── transformation_spark_jobs
+├── tests/
 ├── .gitignore
+├── docker-compose.yaml
+├── Dockerfile
+├── instructions.txt
 ├── LICENSE
 ├── README.md
 ├── requirements.txt

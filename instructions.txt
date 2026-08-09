@@ -1,6 +1,6 @@
-# Connect pyspark Jupyter nb with postgreSQL
+# Network connection required (pyspark Jupyter nb with postgreSQL)
 1. Require JDBC driver for postgressql
-- pyspark needs postgreSQL JAR to talk to Postgres:
+- pyspark needs postgreSQL JAR to talk to Postgres services:
 - download:
 	- mkdir jars
 	curl -L https://jdbc.postgresql.org/download/postgresql-42.7.3.jar -o jars/postgresql-42.7.3.jar

@@ -1,0 +1,8 @@
+## Airflow DAG Orchestration
+1. Check latest crawl available on aws s3 bucket.
+2. Download index using py and shell scripts.
+3. Run Spark job for transformations.
+4. Run dbt for data modeling. (Start with RAW data)
+5. Validate data. (Great expectations or dbt tests)
+6. Publish metrics via dashboards (Streamlit, superset, etc.)
+    - EG: Dashboards reports showing 'Total pages processed', 'Top Domains', 'Languages', 'crawl trends', etc.
