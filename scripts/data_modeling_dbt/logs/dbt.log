@@ -1,0 +1,223 @@
+[0m17:25:56.057625 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70e71a4c5180>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70e718e24250>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70e718e241f0>]}
+
+
+============================== 17:25:56.061841 | 55bcff81-2347-495a-89a8-312120995b51 ==============================
+[0m17:25:56.061841 [info ] [MainThread]: Running with dbt=1.12.0
+[0m17:25:56.062725 [debug] [MainThread]: running dbt with arguments {'fail_fast': 'False', 'log_path': 'logs', 'log_cache_events': 'False', 'no_print': 'None', 'version_check': 'True', 'use_experimental_parser': 'False', 'send_anonymous_usage_stats': 'True', 'warn_error': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'empty': 'None', 'static_parser': 'True', 'quiet': 'False', 'printer_width': '80', 'use_colors': 'True', 'maximum_seed_size_mib': '1', 'partial_parse': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt debug', 'write_json': 'True', 'debug': 'False', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'introspect': 'True', 'profiles_dir': '/home/sagarlimbu/.dbt', 'hints_enabled': 'True'}
+[0m17:25:56.072287 [info ] [MainThread]: dbt version: 1.12.0
+[0m17:25:56.073019 [info ] [MainThread]: python version: 3.10.12
+[0m17:25:56.073484 [info ] [MainThread]: python path: /home/sagarlimbu/My_Projects/Git_Projects/aws-commoncrawl-data-lakehouse/.env/bin/python3
+[0m17:25:56.073880 [info ] [MainThread]: os info: Linux-6.8.0-52-generic-x86_64-with-glibc2.35
+[0m17:25:56.074237 [info ] [MainThread]: Using profiles dir at /home/sagarlimbu/.dbt
+[0m17:25:56.074657 [info ] [MainThread]: Using profiles.yml file at /home/sagarlimbu/.dbt/profiles.yml
+[0m17:25:56.075044 [info ] [MainThread]: Using dbt_project.yml file at /home/sagarlimbu/My_Projects/Git_Projects/aws-commoncrawl-data-lakehouse/scripts/data_modeling_dbt/dbt_project.yml
+[0m17:25:56.076086 [info ] [MainThread]: Configuration:
+[0m17:25:56.077457 [info ] [MainThread]:   profiles.yml file [[31mERROR not found[0m]
+[0m17:25:56.078329 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m17:25:56.079113 [info ] [MainThread]: Required dependencies:
+[0m17:25:56.079796 [debug] [MainThread]: Executing "git --help"
+[0m17:25:56.082749 [debug] [MainThread]: STDOUT: "b"usage: git [--version] [--help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--super-prefix=<path>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m17:25:56.083484 [debug] [MainThread]: STDERR: "b''"
+[0m17:25:56.084186 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m17:25:56.084784 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m17:25:56.085252 [info ] [MainThread]: [31m2 checks failed:[0m
+[0m17:25:56.085734 [info ] [MainThread]: dbt looked for a profiles.yml file in /home/sagarlimbu/.dbt/profiles.yml, but did
+not find one. For more information on configuring your profile, consult the
+documentation:
+
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m17:25:56.086139 [info ] [MainThread]: Project loading failed for the following reason:
+ project path </home/sagarlimbu/My_Projects/Git_Projects/aws-commoncrawl-data-lakehouse/scripts/data_modeling_dbt/dbt_project.yml> not found
+
+[0m17:25:56.089990 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.15132688, "process_in_blocks": "2864", "process_kernel_time": 0.153752, "process_mem_max_rss": "101988", "process_out_blocks": "16", "process_user_time": 1.82292}
+[0m17:25:56.090827 [debug] [MainThread]: Command `dbt debug` failed at 17:25:56.090698 after 0.15 seconds
+[0m17:25:56.091512 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70e71a4c5180>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70e718e24280>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70e718e01150>]}
+[0m17:25:56.092115 [debug] [MainThread]: Flushing usage events
+[0m17:25:56.520740 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m17:26:23.887735 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d792a501210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d7928e501f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d7928e50190>]}
+
+
+============================== 17:26:23.890827 | 1f3b2c1e-3bdd-41db-805f-a5fce0766cbc ==============================
+[0m17:26:23.890827 [info ] [MainThread]: Running with dbt=1.12.0
+[0m17:26:23.891829 [debug] [MainThread]: running dbt with arguments {'debug': 'False', 'invocation_command': 'dbt init common_crawl_data_modeling', 'maximum_seed_size_mib': '1', 'introspect': 'True', 'partial_parse': 'True', 'quiet': 'False', 'profiles_dir': '/home/sagarlimbu/.dbt', 'log_cache_events': 'False', 'use_colors': 'True', 'log_path': 'logs', 'warn_error': 'None', 'no_print': 'None', 'send_anonymous_usage_stats': 'True', 'log_format': 'default', 'hints_enabled': 'True', 'use_experimental_parser': 'False', 'version_check': 'True', 'static_parser': 'True', 'printer_width': '80', 'cache_selected_only': 'False', 'fail_fast': 'False', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'empty': 'None', 'indirect_selection': 'eager', 'write_json': 'True'}
+[0m17:26:23.902069 [debug] [MainThread]: Starter project path: /home/sagarlimbu/My_Projects/Git_Projects/aws-commoncrawl-data-lakehouse/.env/lib/python3.10/site-packages/dbt/include/starter_project
+[0m17:26:23.904928 [info ] [MainThread]: Setting up your profile.
+[0m17:26:27.839218 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m17:26:27.840115 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m17:26:27.840977 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m17:27:46.800023 [info ] [MainThread]: Profile common_crawl_data_modeling written to /home/sagarlimbu/.dbt/profiles.yml using target's profile_template.yml and your supplied values.
+[0m17:27:46.802037 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m17:27:46.802930 [info ] [MainThread]: dbt version: 1.12.0
+[0m17:27:46.803589 [info ] [MainThread]: python version: 3.10.12
+[0m17:27:46.804157 [info ] [MainThread]: python path: /home/sagarlimbu/My_Projects/Git_Projects/aws-commoncrawl-data-lakehouse/.env/bin/python3
+[0m17:27:46.804825 [info ] [MainThread]: os info: Linux-6.8.0-52-generic-x86_64-with-glibc2.35
+[0m17:27:46.903658 [info ] [MainThread]: Using profiles dir at /home/sagarlimbu/.dbt
+[0m17:27:46.904536 [info ] [MainThread]: Using profiles.yml file at /home/sagarlimbu/.dbt/profiles.yml
+[0m17:27:46.905056 [info ] [MainThread]: Using dbt_project.yml file at /home/sagarlimbu/My_Projects/Git_Projects/aws-commoncrawl-data-lakehouse/scripts/data_modeling_dbt/common_crawl_data_modeling/dbt_project.yml
+[0m17:27:46.905869 [info ] [MainThread]: adapter type: snowflake
+[0m17:27:46.906568 [info ] [MainThread]: adapter version: 1.12.0
+[0m17:27:47.087653 [info ] [MainThread]: Configuration:
+[0m17:27:47.088309 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m17:27:47.088803 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m17:27:47.089221 [info ] [MainThread]: Required dependencies:
+[0m17:27:47.089800 [debug] [MainThread]: Executing "git --help"
+[0m17:27:47.092366 [debug] [MainThread]: STDOUT: "b"usage: git [--version] [--help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--super-prefix=<path>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m17:27:47.093195 [debug] [MainThread]: STDERR: "b''"
+[0m17:27:47.093683 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m17:27:47.094214 [info ] [MainThread]: Connection:
+[0m17:27:47.094754 [info ] [MainThread]:   account: LDDEMIG-HJ34452
+[0m17:27:47.095271 [info ] [MainThread]:   user: samsnowlimbu004
+[0m17:27:47.095770 [info ] [MainThread]:   database: TITLE_MASTER
+[0m17:27:47.096209 [info ] [MainThread]:   warehouse: LOAD_WH
+[0m17:27:47.096655 [info ] [MainThread]:   role: DBO
+[0m17:27:47.097142 [info ] [MainThread]:   schema: DBO
+[0m17:27:47.097654 [info ] [MainThread]:   authenticator: None
+[0m17:27:47.098087 [info ] [MainThread]:   oauth_client_id: None
+[0m17:27:47.098585 [info ] [MainThread]:   query_tag: None
+[0m17:27:47.099160 [info ] [MainThread]:   client_session_keep_alive: False
+[0m17:27:47.099645 [info ] [MainThread]:   host: None
+[0m17:27:47.100054 [info ] [MainThread]:   port: None
+[0m17:27:47.100514 [info ] [MainThread]:   proxy_host: None
+[0m17:27:47.100917 [info ] [MainThread]:   proxy_port: None
+[0m17:27:47.101429 [info ] [MainThread]:   protocol: None
+[0m17:27:47.102080 [info ] [MainThread]:   connect_retries: 1
+[0m17:27:47.102667 [info ] [MainThread]:   connect_timeout: None
+[0m17:27:47.103141 [info ] [MainThread]:   retry_on_database_errors: False
+[0m17:27:47.103597 [info ] [MainThread]:   retry_all: False
+[0m17:27:47.104078 [info ] [MainThread]:   insecure_mode: False
+[0m17:27:47.104517 [info ] [MainThread]:   reuse_connections: True
+[0m17:27:47.104936 [info ] [MainThread]:   s3_stage_vpce_dns_name: None
+[0m17:27:47.105318 [info ] [MainThread]:   workload_identity_provider: None
+[0m17:27:47.105801 [info ] [MainThread]:   workload_identity_entra_resource: None
+[0m17:27:47.106288 [info ] [MainThread]:   platform_detection_timeout_seconds: 0.0
+[0m17:27:47.107115 [info ] [MainThread]: Registered adapter: snowflake=1.12.0
+[0m17:27:47.265733 [debug] [MainThread]: Acquiring new snowflake connection 'debug'
+[0m17:27:47.269211 [debug] [MainThread]: Using snowflake connection "debug"
+[0m17:27:47.269793 [debug] [MainThread]: On debug: select 1 as id
+[0m17:27:47.270183 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m17:27:48.787113 [debug] [MainThread]: Snowflake adapter: Error running SQL: select 1 as id
+[0m17:27:48.787848 [debug] [MainThread]: Snowflake adapter: Rolling back transaction.
+[0m17:27:48.788586 [info ] [MainThread]:   Connection test: [[31mERROR[0m]
+
+[0m17:27:48.789314 [info ] [MainThread]: [31m1 check failed:[0m
+[0m17:27:48.790056 [info ] [MainThread]: dbt was unable to connect to the specified database.
+The database returned the following error:
+
+  >Database Error
+  390100 (28000): Failed to connect to DB: LDDEMIG-HJ34452.snowflakecomputing.com:443. Incorrect username or password was specified. [241ada15-52df-4d91-82b1-a1ce51a576ae]
+
+Check your database credentials and try again. For more information, visit:
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m17:27:48.790651 [info ] [MainThread]: Your new dbt project "common_crawl_data_modeling" was created!
+Initialized new project in /home/sagarlimbu/My_Projects/Git_Projects/aws-commoncrawl-data-lakehouse/scripts/data_modeling_dbt/common_crawl_data_modeling/common_crawl_data_modeling
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m17:27:48.791172 [info ] [MainThread]: [31mYour profile may need adjustments. You can find the logs of `dbt debug` above[0m
+[0m17:27:48.792344 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 85.00257, "process_in_blocks": "288", "process_kernel_time": 0.249658, "process_mem_max_rss": "152420", "process_out_blocks": "5024", "process_user_time": 3.312496}
+[0m17:27:48.793273 [debug] [MainThread]: Command `dbt init` succeeded at 17:27:48.793093 after 85.00 seconds
+[0m17:27:48.793945 [debug] [MainThread]: Connection 'debug' was left open.
+[0m17:27:48.794587 [debug] [MainThread]: On debug: No close available on handle
+[0m17:27:48.795176 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d792a501210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d79272fee00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d792733d480>]}
+[0m17:27:48.795787 [debug] [MainThread]: Flushing usage events
+[0m17:27:49.307337 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m17:27:58.029704 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f09750bd180>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f0973a20280>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f0973a201f0>]}
+
+
+============================== 17:27:58.034485 | 8c0eb8b1-4927-4dc7-b02b-b0a8f1548ea8 ==============================
+[0m17:27:58.034485 [info ] [MainThread]: Running with dbt=1.12.0
+[0m17:27:58.035636 [debug] [MainThread]: running dbt with arguments {'invocation_command': 'dbt debug', 'introspect': 'True', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'target_path': 'None', 'profiles_dir': '/home/sagarlimbu/.dbt', 'maximum_seed_size_mib': '1', 'debug': 'False', 'log_path': 'logs', 'log_format': 'default', 'cache_selected_only': 'False', 'use_experimental_parser': 'False', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True', 'write_json': 'True', 'printer_width': '80', 'quiet': 'False', 'version_check': 'True', 'warn_error': 'None', 'hints_enabled': 'True', 'log_cache_events': 'False', 'no_print': 'None', 'empty': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False'}
+[0m17:27:58.048378 [info ] [MainThread]: dbt version: 1.12.0
+[0m17:27:58.049213 [info ] [MainThread]: python version: 3.10.12
+[0m17:27:58.049784 [info ] [MainThread]: python path: /home/sagarlimbu/My_Projects/Git_Projects/aws-commoncrawl-data-lakehouse/.env/bin/python3
+[0m17:27:58.050230 [info ] [MainThread]: os info: Linux-6.8.0-52-generic-x86_64-with-glibc2.35
+[0m17:27:58.417224 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m17:27:58.418013 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m17:27:58.418609 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m17:27:58.544594 [info ] [MainThread]: Using profiles dir at /home/sagarlimbu/.dbt
+[0m17:27:58.545403 [info ] [MainThread]: Using profiles.yml file at /home/sagarlimbu/.dbt/profiles.yml
+[0m17:27:58.545860 [info ] [MainThread]: Using dbt_project.yml file at /home/sagarlimbu/My_Projects/Git_Projects/aws-commoncrawl-data-lakehouse/scripts/data_modeling_dbt/dbt_project.yml
+[0m17:27:58.546624 [info ] [MainThread]: adapter type: snowflake
+[0m17:27:58.547182 [info ] [MainThread]: adapter version: 1.12.0
+[0m17:27:58.547704 [info ] [MainThread]: Configuration:
+[0m17:27:58.548160 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m17:27:58.548627 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m17:27:58.549022 [info ] [MainThread]: Required dependencies:
+[0m17:27:58.549558 [debug] [MainThread]: Executing "git --help"
+[0m17:27:58.552083 [debug] [MainThread]: STDOUT: "b"usage: git [--version] [--help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--super-prefix=<path>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m17:27:58.552802 [debug] [MainThread]: STDERR: "b''"
+[0m17:27:58.553289 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m17:27:58.554073 [info ] [MainThread]: Connection:
+[0m17:27:58.554753 [info ] [MainThread]:   account: LDDEMIG-HJ34452
+[0m17:27:58.555430 [info ] [MainThread]:   user: samsnowlimbu004
+[0m17:27:58.556022 [info ] [MainThread]:   database: TITLE_MASTER
+[0m17:27:58.556533 [info ] [MainThread]:   warehouse: LOAD_WH
+[0m17:27:58.556970 [info ] [MainThread]:   role: DBO
+[0m17:27:58.557353 [info ] [MainThread]:   schema: DBO
+[0m17:27:58.557805 [info ] [MainThread]:   authenticator: None
+[0m17:27:58.558448 [info ] [MainThread]:   oauth_client_id: None
+[0m17:27:58.559119 [info ] [MainThread]:   query_tag: None
+[0m17:27:58.559562 [info ] [MainThread]:   client_session_keep_alive: False
+[0m17:27:58.559960 [info ] [MainThread]:   host: None
+[0m17:27:58.560320 [info ] [MainThread]:   port: None
+[0m17:27:58.560761 [info ] [MainThread]:   proxy_host: None
+[0m17:27:58.561170 [info ] [MainThread]:   proxy_port: None
+[0m17:27:58.561635 [info ] [MainThread]:   protocol: None
+[0m17:27:58.562253 [info ] [MainThread]:   connect_retries: 1
+[0m17:27:58.562928 [info ] [MainThread]:   connect_timeout: None
+[0m17:27:58.563561 [info ] [MainThread]:   retry_on_database_errors: False
+[0m17:27:58.564243 [info ] [MainThread]:   retry_all: False
+[0m17:27:58.564763 [info ] [MainThread]:   insecure_mode: False
+[0m17:27:58.565151 [info ] [MainThread]:   reuse_connections: True
+[0m17:27:58.565572 [info ] [MainThread]:   s3_stage_vpce_dns_name: None
+[0m17:27:58.565987 [info ] [MainThread]:   workload_identity_provider: None
+[0m17:27:58.566432 [info ] [MainThread]:   workload_identity_entra_resource: None
+[0m17:27:58.566934 [info ] [MainThread]:   platform_detection_timeout_seconds: 0.0
+[0m17:27:58.567713 [info ] [MainThread]: Registered adapter: snowflake=1.12.0
+[0m17:27:58.725404 [debug] [MainThread]: Acquiring new snowflake connection 'debug'
+[0m17:27:58.727737 [debug] [MainThread]: Using snowflake connection "debug"
+[0m17:27:58.728293 [debug] [MainThread]: On debug: select 1 as id
+[0m17:27:58.728717 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m17:27:59.379116 [debug] [MainThread]: Snowflake adapter: Error running SQL: select 1 as id
+[0m17:27:59.379853 [debug] [MainThread]: Snowflake adapter: Rolling back transaction.
+[0m17:27:59.380494 [info ] [MainThread]:   Connection test: [[31mERROR[0m]
+
+[0m17:27:59.381177 [info ] [MainThread]: [31m2 checks failed:[0m
+[0m17:27:59.382208 [info ] [MainThread]: Project loading failed for the following reason:
+ project path </home/sagarlimbu/My_Projects/Git_Projects/aws-commoncrawl-data-lakehouse/scripts/data_modeling_dbt/dbt_project.yml> not found
+
+[0m17:27:59.384100 [info ] [MainThread]: dbt was unable to connect to the specified database.
+The database returned the following error:
+
+  >Database Error
+  390100 (28000): Failed to connect to DB: LDDEMIG-HJ34452.snowflakecomputing.com:443. Incorrect username or password was specified. [6edea65e-8e29-4feb-b592-08b7077f74ff]
+
+Check your database credentials and try again. For more information, visit:
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m17:27:59.385861 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 1.5499338, "process_in_blocks": "0", "process_kernel_time": 0.234217, "process_mem_max_rss": "147416", "process_out_blocks": "48", "process_user_time": 2.68778}
+[0m17:27:59.386882 [debug] [MainThread]: Command `dbt debug` failed at 17:27:59.386643 after 1.55 seconds
+[0m17:27:59.387664 [debug] [MainThread]: Connection 'debug' was left open.
+[0m17:27:59.388456 [debug] [MainThread]: On debug: No close available on handle
+[0m17:27:59.389240 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f09750bd180>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f0971f092d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f09713af340>]}
+[0m17:27:59.390047 [debug] [MainThread]: Flushing usage events
+[0m17:27:59.782689 [debug] [MainThread]: An error was encountered while trying to flush usage events
