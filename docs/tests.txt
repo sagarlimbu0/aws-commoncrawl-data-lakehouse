@@ -1,0 +1,20 @@
+### 1. Ingestion
+
+- Does URL-index discovery return the expected records?
+- Does the downloader retry failed requests?
+- Does malformed input get rejected?
+- Is ingestion idempotent?
+
+### 2. Spark
+
+- Does WARC parsing produce the correct schema?
+- Are malformed records handled correctly?
+- Are transformations deterministic?
+- Does deduplication work?
+- Does partitioning behave as expected?
+
+### 3. dbt
+
+- Do models produce expected columns?
+- Are joins producing duplicate rows?
+- Are incremental models behaving correctly?
