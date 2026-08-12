@@ -2,6 +2,8 @@
 /scripts/download_aws_crawl_data/data/*
 .env
 
+.DS_Store
+
 # Ignore database directories
 /data/minio_data/*
 /data/pgadmin_data/*
