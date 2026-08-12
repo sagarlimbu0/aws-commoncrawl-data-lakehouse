@@ -33,19 +33,25 @@ This is an ongoing project. The architecture and implementation will evolve as s
 ### Data Flow
 
 ```
-    Common Crawl
-        ↓
-    S3 / Data Lake                 ← massive raw data
-        ↓
-    Spark                          ← distributed processing
-        ↓
-    Parquet / Iceberg              ← massive processed data
-        ↓
-    Postgres                       ← curated / smaller analytical datasets
-        ↓
-    dbt                            ← modeling
-        ↓
+       Common Crawl
+     (S3 / Data Lake)                ← massive raw open data source
+            ↓
+        Py + Bash
+       (Ingestion)                   
+            ↓
+          Spark                      ← distributed processing
+     (Transformation)  
+            ↓
+     Parquet / Iceberg               ← massive processed data
+        (Storage)
+            ↓
+        Postgres                     ← curated / smaller analytical datasets
+            ↓
+           dbt
+      (data modeling)
+            ↓
     Analytics / ML metrics
+
 ```
 
 ### Project Template
@@ -55,21 +61,13 @@ This is an ongoing project. The architecture and implementation will evolve as s
 │   │   ├── download_aws_data.yml
 ├── airflow/
 ├── docs/
-    ├── Data_Model_Docs/
-    ├── 01_Project Structure.docx
-    ├── 02_example_spark_jobs.docx
-    ├── CommonCrawl_SQL_Interview_Questions.pdf
-    ├── project_architecture.jpg
-    ├── project_concept.drawio
-    ├── project_concept.jpg
 ├── examples/
     ├── notebooks/
 ├── logs
 ├── data_pipeline/
-    ├── data_modeling_dbt
-    ├── ingestion_py_sh
-        ├── download_aws_crawl_data/
-    ├── transformation_spark_jobs
+    ├── 01_ingestion_py_sh
+    ├── 02_transformation_spark_jobs/
+    ├── data_modeling_dbt/
 ├── tests/
 ├── .gitignore
 ├── docker-compose.yaml
@@ -78,4 +76,42 @@ This is an ongoing project. The architecture and implementation will evolve as s
 ├── LICENSE
 ├── README.md
 ├── requirements.txt
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Docker & Docker Compose
+- Python 3.9+
+- Apache Spark
+- dbt (`dbt-core` + `dbt-postgres` or `dbt-snowflake`)
+
+### Local Setup
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/sagarlimbu0/aws-commoncrawl-data-lakehouse.git
+cd aws-commoncrawl-data-lakehouse
+
+# 2. Start services (Airflow, Postgres)
+docker compose up -d
+
+# 3. Install Python dependencies
+pip install -r requirements.txt
+
+# 4. Fetch Common Crawl CDX index data
+bash data_pipeline/01_ingestion_py_sh/01_fetch_aws_crawl_data_specific_year.sh
+
+# 5. Run PySpark ingestion job (Bronze → Silver / Postgres RAW table)
+export PG_HOST=localhost PG_PORT=5432 PG_DB=aws_common PG_USER=airflow PG_PASSWORD=airflow
+python data_pipeline/02_transformation_spark_jobs/ingest_common_crawl_to_raw.py \
+    --source-path data/repartition_data/ \
+    --table-name '"raw"."stg_aws_cc_raw"' \
+    --batch-id manual_test_1
+
+# 6. Run dbt models (Silver → Gold)
+cd data_pipeline/03_data_modeling_dbt/common_crawl_data_modeling
+dbt run
+dbt test
 ```
