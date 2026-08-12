@@ -1,0 +1,46 @@
+## DBT model Structure
+- Materialization and testing per layer
+- Staging 
+    — view materialization (cheap, always fresh off the raw Snowflake tables). 
+    - Light transforms only: renaming, type casting, one row per source record. 
+    - Tests: not_null and unique on natural keys, accepted_values on enums like content-type.
+- Intermediate 
+    — table or incremental. 
+    - This is where the real logic lives (dedup, feature extraction), so materializing it avoids 
+        recomputing expensive work on every downstream query. int_deduped_pages is the one worth 
+        making incremental, since re-running full history over TBs daily is wasteful.
+- Marts 
+    — table, rebuilt on a schedule via Airflow. Tests here matter most since these are what consumers 
+        query directly: relationships tests between fact_page_capture.domain_id and dim_domain.domain_id, plus row-count/freshness checks.
+
+## Example of dedup model
+
+```
+-- models/intermediate/int_deduped_pages.sql
+{{ config(materialized='incremental', unique_key='page_hash', incremental_strategy='merge') }}
+
+with parsed as (
+    select *, {{ minhash_fingerprint('extracted_text') }} as content_fingerprint
+    from {{ ref('stg_warc_records') }}
+    {% if is_incremental() %}
+    where crawl_date > (select max(crawl_date) from {{ this }})
+    {% endif %}
+),
+deduped as (
+    select *,
+        row_number() over (partition by content_fingerprint order by crawl_date desc) as rn
+    from parsed
+)
+select * from deduped where rn = 1
+
+```
+
+## Keys and grain, explicitly 
+
+— Defining each model's schema.yml doc:
+
+stg_warc_records: grain = one row per WARC record (a URL can repeat across crawl dates)
+int_deduped_pages: grain = one row per unique piece of content (content_fingerprint is the surrogate key)
+fact_page_capture: grain = one row per (domain, crawl event) — this is your fact table, additive metrics only
+dim_domain: grain = one row per domain, slowly changing if you track domain-level metadata over time
+
