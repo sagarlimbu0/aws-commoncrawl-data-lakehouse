@@ -1,4 +1,6 @@
+## ------------------------------------------------------------------------------
 ## Tech Stack:
+## ------------------------------------------------------------------------------
 
 - Spark 
     — narrow and deliberate. 
@@ -22,7 +24,10 @@
     - (web content dedup, language detection macros, URL/domain parsing) are generic, package them as a standalone 
         dbt package others can `dbt deps` install. This is the clearest proof of 'reusable by others,' not just 'runs on my data.'
 
-## Real-world judgment moment specific to this data (Priority based on ordering):
+## ---------------------------------------------------------------------------------
+## Real-world judgment moment specific to this project (Priority based on ordering):
+## ---------------------------------------------------------------------------------
+
 1. ADRs (Architecture Decision Record) for key decisions. Check the sub-dir. on 'dbt_data_modeling_ADR'
     - A docs/adr/ folder with short numbered records (context, options considered, decision, trade-off accepted) for things like partitioning strategy, dedup approach, 
         incremental vs full-refresh. This is the single strongest 'senior engineer' signal you can add — it's rare and directly answers interview questions

@@ -16,3 +16,4 @@ ipykernel==6.25.2
 # DBT packages
 dbt-core
 dbt-snowflake
+dbt-postgres
