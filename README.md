@@ -20,12 +20,11 @@ This project explores how to design a scalable data platform capable of:
 This is an ongoing project. The architecture and implementation will evolve as scalability, reliability, performance, and analytical requirements are evaluated.
 
 ### Key Highlights
-* Distributed ETL with PySpark on AWS
+* Distributed ETL with PySpark
 * Large-scale web data cleaning & transformation
-* Spark SQL–based warehousing (Parquet / Delta / Redshift)
+* Spark SQL–based warehousing (Parquet)
 * Data quality validation & schema enforcement
 * ML-ready datasets for segmentation, trend analysis, and predictive modeling
-* Scalable architecture for deep learning & AI applications
 
 #### Project Architecture
 ![Project Concept](https://github.com/sagarlimbu0/AWS-Common-Crawl-Data-Pipeline-Analytics-with-PysSpark-SQL/blob/main/docs/project_concept.jpg)
@@ -36,21 +35,22 @@ This is an ongoing project. The architecture and implementation will evolve as s
        Common Crawl
      (S3 / Data Lake)                ← massive raw open data source
             ↓
-        Py + Bash
+        Py + Bash                    ← fetch/filter common crawl segments by index
        (Ingestion)                   
             ↓
-          Spark                      ← distributed processing
+          Spark                      ← distributed processing, cast, dedup (docker container)
      (Transformation)  
             ↓
-     Parquet / Iceberg               ← massive processed data
+     Parquet / Iceberg               ← massive processed data (Local)
         (Storage)
             ↓
-        Postgres                     ← curated / smaller analytical datasets
+        Postgres                     ← curated / smaller analytical datasets (docker container)
             ↓
-           dbt
+           dbt                       ← staging -> intermediate -> marts (tests/lineage)
       (data modeling)
             ↓
     Analytics / ML metrics
+    (dashboards + feature datasets)
 
 ```
 
@@ -100,18 +100,24 @@ docker compose up -d
 # 3. Install Python dependencies
 pip install -r requirements.txt
 
-# 4. Fetch Common Crawl CDX index data
+# 4. (Ingestion): Fetch Common Crawl CDX index data
 bash data_pipeline/01_ingestion_py_sh/01_fetch_aws_crawl_data_specific_year.sh
 
-# 5. Run PySpark ingestion job (Bronze → Silver / Postgres RAW table)
+# 5. (Transformation): Run PySpark ingestion job (Bronze → Silver → Postgres RAW table)
+#    Ensure the source path exists first — it is produced by step 4.
+#    If running Spark locally (not in Docker), confirm: spark-submit --version
 export PG_HOST=localhost PG_PORT=5432 PG_DB=aws_common PG_USER=airflow PG_PASSWORD=airflow
 python data_pipeline/02_transformation_spark_jobs/ingest_common_crawl_to_raw.py \
     --source-path data/repartition_data/ \
     --table-name '"raw"."stg_aws_cc_raw"' \
     --batch-id manual_test_1
+#    ↑ data/repartition_data/ is written by the ingestion scripts above.
+#    The job appends to raw.stg_aws_cc_raw with batch_id + ingested_at lineage stamps.
 
-# 6. Run dbt models (Silver → Gold)
+# 6. (Data Modeling): Run dbt models (RAW → Staging → Intermediate → Marts)
+#    Requires ~/.dbt/profiles.yml — see Prerequisites above.
 cd data_pipeline/03_data_modeling_dbt/common_crawl_data_modeling
+dbt debug        # verify connection before running
 dbt run
 dbt test
 ```
