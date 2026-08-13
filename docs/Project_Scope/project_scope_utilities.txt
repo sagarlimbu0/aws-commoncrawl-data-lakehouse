@@ -1,0 +1,52 @@
+## Tech Stack:
+
+- Spark 
+    — narrow and deliberate. 
+    - Single job focus: WARC record extraction (warcio + PySpark), where it's genuinely required at TB scale.
+    - EG: using single decision here (handling skew from a few huge domains, or filtering malformed records) outweighs ten shallow Spark configs.
+
+- Airflow
+    — build reliable DAG, and not simple DAGs for ETL
+    - Focuisng functionality in Idempotent tasks (re-running a failed day doesn't duplicate), sensors/backfills for late WARC segments, 
+        SLA + alerting, dynamic task mapping over crawl segments.
+    - Priotizing Airflow platform as layer that turns "it runs" into "it's trustworthy and reliable."
+
+- dbt 
+    — perform deeper level on modeling messy web data. 
+    - PHASE: 
+        1. staging (raw parse output) → 
+        2. intermediate (dedup near-identical pages via content hashing, language detection, boilerplate stripping) → 
+        3. marts (domain-level metrics, content categories, ML-ready feature tables)
+    - Tests on every layer, not just the marts
+    - Building reusable macros (function) to handle similar tasks 
+    - (web content dedup, language detection macros, URL/domain parsing) are generic, package them as a standalone 
+        dbt package others can `dbt deps` install. This is the clearest proof of 'reusable by others,' not just 'runs on my data.'
+
+## Real-world judgment moment specific to this data (Priority based on ordering):
+1. ADRs (Architecture Decision Record) for key decisions. Check the sub-dir. on 'dbt_data_modeling_ADR'
+    - A docs/adr/ folder with short numbered records (context, options considered, decision, trade-off accepted) for things like partitioning strategy, dedup approach, 
+        incremental vs full-refresh. This is the single strongest 'senior engineer' signal you can add — it's rare and directly answers interview questions
+    - single highest-leverage: 
+        - the ADR folder + the dbt package. ADRs prove judgment on paper without anyone needing to run your code. A reusable 
+            dbt package proves "usable by others"
+            
+2. Newsletter and blog posts to showcase the project
+
+3. AWS Common crawl data source CDX index shows one domain contributing 15% of all pages in a crawl segment — a Wikipedia mirror or a spam farm. Naively grouping/joining 
+by domain in Spark skews one partition and stalls the job. 
+    - EG: Perform diagnosis using Spark UI (one task taking 10x longer), decide between salting the key vs. isolating high-volume domains into a separate path, and document 
+        why — that decision, with before/after runtime, is the artifact that shows judgment, not just a working pipeline.
+
+4. Reusability: parameterize the DAG by crawl segment + domain/content-type filter, 
+    so someone else can point it at a different Common Crawl subset (news sites, a specific TLD, a date range) and get the same reliable staging → marts output. 
+    That's the actual open-source value proposition — not "here's my pipeline" but "here's a reusable framework for turning any WARC subset into an analysis-ready warehouse."
+
+5. Add infra-as-code for your AWS resources
+A Terraform module provisioning the S3 buckets, IAM roles, and any Glue/EMR resources. Shows the AWS skill concretely instead of just mentioning it in the README, 
+and makes the project actually deployable by someone else.
+
+6. Document 2-3 concrete downstream use cases
+docs/use-cases/ with worked examples: e.g. 'domain-level content trend analysis' and 'feature table for a spam/content classifier.' This is what proves 
+    'reusable for different use cases' rather than just asserting it.
+
+

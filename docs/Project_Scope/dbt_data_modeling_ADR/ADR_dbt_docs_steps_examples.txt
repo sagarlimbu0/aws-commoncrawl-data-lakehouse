@@ -1,0 +1,37 @@
+## What is ADR?
+An Architecture Decision Record is a short, dated document that captures one significant technical decision: 
+    - what the problem was, what options you considered, what you chose, and what you gave up by choosing it. 
+    - One file per decision, numbered in sequence (0001-dedup-strategy.md, 0002-incremental-model-grain.md...). 
+    - More than just documentation of what the system does. Record of why it's built this way instead of another way.
+
+- Example for your project (docs/adr/0002-page-dedup-strategy.md):
+    # 0002: Deduplicating near-identical pages across the crawl
+
+## Context
+The same content shows up multiple times under different URLs (mirrors,
+syndicated news, tracking-parameter variants of the same page). Modeling
+these as distinct rows inflates domain-level metrics and pollutes 
+downstream ML features with near-duplicate text.
+
+## Options considered
+1. Exact hash of raw HTML — fast, but misses near-duplicates
+   (same article, different ad slots/timestamps in the markup).
+2. MinHash/SimHash on extracted text — catches near-duplicates,
+   costs more compute at parse time.
+3. Do nothing, dedup downstream in dbt with SQL similarity — 
+   too expensive at this row count in Snowflake.
+
+## Decision
+MinHash on extracted text during the Spark parse step, threshold 0.85,
+stored as a fingerprint column carried through to Snowflake.
+
+## Consequences
+Parse step is ~20% slower. In exchange, domain-level content metrics
+don't double-count syndicated articles, and the ML feature marts are
+meaningfully cleaner. Accepted trade-off: false-negative near-duplicates
+(threshold set conservatively) rather than accidentally merging distinct
+pages.
+
+## DBT Docs
+-  Sources and docs — a sources.yml declaring the raw Snowflake tables with freshness checks (catches late-arriving crawl segments), 
+and a schema.yml per model with description fields on every column. This is also what makes dbt docs generate produce something worth linking as your live demo.
