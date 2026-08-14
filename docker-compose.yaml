@@ -54,8 +54,8 @@ services:
     ports:
       - "8888:8888"
     volumes:
-      - ./notebooks:/home/jovyan/work
-      - ./notebooks/jars:/home/jovyan/jars
+      - ./data_pipeline/02_transformation_spark_jobs:/home/jovyan/work
+      - ./config/spark_notebook_configs:/home/jovyan/jars
     environment:
       JUPYTER_ENABLE_LAB: "yes"    
     networks:
@@ -76,35 +76,39 @@ services:
     networks:
       - spark-postgres-network
 
-  airflow-init:
-    <<: *airflow-common
-    entrypoint: /bin/bash
-    command:
-      - -c
-      - |
-        airflow db init &&
-        airflow users create \
-          --username "$${_AIRFLOW_WWW_USER_USERNAME}" \
-          --firstname "$${_AIRFLOW_WWW_USER_FIRSTNAME}" \
-          --lastname "$${_AIRFLOW_WWW_USER_LASTNAME}" \
-          --role Admin \
-          --email "$${_AIRFLOW_WWW_USER_EMAIL}" \
-          --password "$${_AIRFLOW_WWW_USER_PASSWORD}"
-    restart: "no"
+  ## ------------------------------------------------------------------------------------------
+  # Uncomment the following services if you want to use Airflow with PostgreSQL as the backend.
+  ## ------------------------------------------------------------------------------------------
 
-  airflow-webserver:
-    <<: *airflow-common
-    command: webserver
-    ports:
-      - "8080:8080"
-    volumes:
-      - ./logs:/opt/airflow/logs
+  # airflow-init:
+  #   <<: *airflow-common
+  #   entrypoint: /bin/bash
+  #   command:
+  #     - -c
+  #     - |
+  #       airflow db init &&
+  #       airflow users create \
+  #         --username "$${_AIRFLOW_WWW_USER_USERNAME}" \
+  #         --firstname "$${_AIRFLOW_WWW_USER_FIRSTNAME}" \
+  #         --lastname "$${_AIRFLOW_WWW_USER_LASTNAME}" \
+  #         --role Admin \
+  #         --email "$${_AIRFLOW_WWW_USER_EMAIL}" \
+  #         --password "$${_AIRFLOW_WWW_USER_PASSWORD}"
+  #   restart: "no"
 
-  airflow-scheduler:
-    <<: *airflow-common
-    command: scheduler
-    volumes:
-      - ./logs:/opt/airflow/logs
+  # airflow-webserver:
+  #   <<: *airflow-common
+  #   command: webserver
+  #   ports:
+  #     - "8080:8080"
+  #   volumes:
+  #     - ./logs:/opt/airflow/logs
+
+  # airflow-scheduler:
+  #   <<: *airflow-common
+  #   command: scheduler
+  #   volumes:
+  #     - ./logs:/opt/airflow/logs
 
 networks:
   spark-postgres-network:

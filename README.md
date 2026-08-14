@@ -54,7 +54,7 @@ This is an ongoing project. The architecture and implementation will evolve as s
 
 ```
 
-### Project Template
+### Project Structure
 ```
 ├── .github/
 │   ├── workflows/
@@ -70,12 +70,12 @@ This is an ongoing project. The architecture and implementation will evolve as s
     ├── data_modeling_dbt/
 ├── tests/
 ├── .gitignore
-├── docker-compose.yaml
+├── docker-compose.yaml                    # Local stack: Airflow, Postgres, spark-notebook
 ├── Dockerfile
-├── instructions.txt
+├── instructions.txt                       # Quick-start notes
 ├── LICENSE
 ├── README.md
-├── requirements.txt
+└── requirements.txt
 ```
 
 ## Getting Started
@@ -104,15 +104,24 @@ pip install -r requirements.txt
 bash data_pipeline/01_ingestion_py_sh/01_fetch_aws_crawl_data_specific_year.sh
 
 # 5. (Transformation): Run PySpark ingestion job (Bronze → Silver → Postgres RAW table)
-#    Ensure the source path exists first — it is produced by step 4.
-#    If running Spark locally (not in Docker), confirm: spark-submit --version
+#
+#  Pre-checks:
+#    - data/repartition_data/ must exist — produced by step 4 (ingestion scripts)
+#    - Spark runtime: running locally requires `spark-submit --version` on PATH;
+#      running inside Docker uses the spark-notebook container defined in docker-compose.yaml
+#
+#  Required configs (mapped into the spark-notebook container via docker-compose.yaml):
+#    - JDBC JAR:   ./configs/spark_notebook_configs  →  /home/jovyan/jars
+#    - Work dir:   ./data_pipeline/02_transformation_spark_jobs  →  /home/jovyan/work
+
 export PG_HOST=localhost PG_PORT=5432 PG_DB=aws_common PG_USER=airflow PG_PASSWORD=airflow
+
 python data_pipeline/02_transformation_spark_jobs/ingest_common_crawl_to_raw.py \
     --source-path data/repartition_data/ \
     --table-name '"raw"."stg_aws_cc_raw"' \
     --batch-id manual_test_1
-#    ↑ data/repartition_data/ is written by the ingestion scripts above.
-#    The job appends to raw.stg_aws_cc_raw with batch_id + ingested_at lineage stamps.
+
+# Result: appends rows to raw.stg_aws_cc_raw with batch_id + ingested_at lineage stamps.
 
 # 6. (Data Modeling): Run dbt models (RAW → Staging → Intermediate → Marts)
 #    Requires ~/.dbt/profiles.yml — see Prerequisites above.
