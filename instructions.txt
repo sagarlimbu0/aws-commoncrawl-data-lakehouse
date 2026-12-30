@@ -13,3 +13,7 @@
 	networks:
 	  spark-postgres-network:
 	    driver: bridge
+
+# Pyspark Notebook connection
+- Open url browser after building with docker image
+- Use Token to login the notebook
