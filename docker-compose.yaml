@@ -31,21 +31,21 @@ services:
     networks:
       - spark-postgres-network
 
-  pgadmin:
-    image: dpage/pgadmin4
-    container_name: pgadmin
-    restart: always
-    environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
-    ports:
-      - "5051:80"
-    volumes:
-      - ./data/pgadmin_data:/var/lib/pgadmin
-    depends_on:
-      - postgres
-    networks:
-      - spark-postgres-network
+  # pgadmin:
+  #   image: dpage/pgadmin4
+  #   container_name: pgadmin
+  #   restart: always
+  #   environment:
+  #     PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+  #     PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+  #   ports:
+  #     - "5051:80"
+  #   volumes:
+  #     - ./data/pgadmin_data:/var/lib/pgadmin
+  #   depends_on:
+  #     - postgres
+  #   networks:
+  #     - spark-postgres-network
   
   spark-notebook:
     image: jupyter/pyspark-notebook
@@ -61,20 +61,20 @@ services:
     networks:
       - spark-postgres-network
 
-  minio:
-    image: minio/minio
-    container_name: minio
-    restart: always
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
-    ports:
-      - "9000:9000"
-    volumes:
-      - ./data/minio_data:/data
-    command: server /data --console-address ":9001"
-    networks:
-      - spark-postgres-network
+  # minio:
+  #   image: minio/minio
+  #   container_name: minio
+  #   restart: always
+  #   environment:
+  #     MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+  #     MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+  #   ports:
+  #     - "9000:9000"
+  #   volumes:
+  #     - ./data/minio_data:/data
+  #   command: server /data --console-address ":9001"
+  #   networks:
+  #     - spark-postgres-network
 
   ## ------------------------------------------------------------------------------------------
   # Uncomment the following services if you want to use Airflow with PostgreSQL as the backend.
